@@ -1,0 +1,27 @@
+/*
+Theme Name: Studio Archive
+Author: Mauco
+Description: A custom editorial WordPress theme.
+Version: 0.1.0
+Text Domain: studio-archive
+License: GNU General Public License v2 or later
+*/
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f2ed;
+    color: #222222;
+}
+
+.site-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.site-title {
+    font-size: 42px;
+    font-weight: 400;
+}
