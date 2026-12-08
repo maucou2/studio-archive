@@ -2,21 +2,23 @@
 
 <main class="site-container site-main">
 
-    <p>Our first custom WordPress theme.</p>
-
     <?php if (have_posts()) : ?>
 
-        <?php while (have_posts()) : the_post(); ?>
+        <div class="posts-grid">
 
-            <article>
+            <?php while (have_posts()) : the_post(); ?>
 
-                <h2><?php the_title(); ?></h2>
+                <?php get_template_part('template-parts/content', 'card'); ?>
 
-                <?php the_content(); ?>
+            <?php endwhile; ?>
 
-            </article>
+        </div>
 
-        <?php endwhile; ?>
+        <div class="blog-pagination">
+
+            <?php the_posts_pagination(); ?>
+
+        </div>
 
     <?php else : ?>
 
