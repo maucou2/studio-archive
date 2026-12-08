@@ -54,8 +54,44 @@ Under development - v0.1.0
 
 ## Author
 
-Mauco
+Maucou
 
 ## License
 
 GNU General Public License v2 or later.
+
+## Version 0.2.0 — Modular Theme Architecture
+
+### Features
+
+- Custom WordPress theme built from scratch.
+- Docker-based development environment.
+- PHP 8.3 and MySQL 8.4.
+- Modular PHP architecture.
+- Modular CSS architecture.
+- Dynamic and responsive navigation menu.
+- Custom front page with reusable hero section.
+- Dynamic blog listing.
+- Reusable post cards.
+- Individual post template.
+- Custom page template.
+- Category and tag archive templates.
+- Custom 404 error page.
+- Post pagination.
+- SEO-friendly permalinks.
+- Reusable template components.
+
+### Validation
+
+- PHP syntax validation inside Docker.
+- Manual navigation and integration testing.
+- Desktop, tablet and mobile layout checks.
+
+### Next Release — v0.3.0
+
+- Professional visual identity.
+- Design system.
+- Typography and color palette.
+- Advanced responsive navigation.
+- Editorial homepage layout.
+- Featured images and visual content.
