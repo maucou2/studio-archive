@@ -18,7 +18,7 @@
 
     <header class="site-header">
 
-        <div class="site-container">
+        <div class="site-container header-container">
 
             <h1 class="site-title">
 
@@ -29,6 +29,33 @@
                 </a>
 
             </h1>
+
+            <?php if (has_nav_menu('primary')) : ?>
+
+                <nav class="site-navigation"
+                     aria-label="<?php esc_attr_e('Primary Menu', 'studio-archive'); ?>">
+
+                    <?php
+
+                    wp_nav_menu(array(
+
+                        'theme_location' => 'primary',
+
+                        'container' => false,
+
+                        'menu_class' => 'primary-menu',
+
+                        'fallback_cb' => false,
+
+                        'depth' => 1
+
+                    ));
+
+                    ?>
+
+                </nav>
+
+            <?php endif; ?>
 
         </div>
 
