@@ -1,48 +1,29 @@
-<!DOCTYPE html>
+<?php get_header(); ?>
 
-<html <?php language_attributes(); ?>>
+<main class="site-container site-main">
 
-<head>
-    <meta charset="<?php bloginfo('charset'); ?>">
+    <p>Our first custom WordPress theme.</p>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <?php if (have_posts()) : ?>
 
-    <?php wp_head(); ?>
-</head>
+        <?php while (have_posts()) : the_post(); ?>
 
-<body <?php body_class(); ?>>
+            <article>
 
-    <?php wp_body_open(); ?>
+                <h2><?php the_title(); ?></h2>
 
-    <main class="site-container">
+                <?php the_content(); ?>
 
-        <h1 class="site-title">
-            <?php bloginfo('name'); ?>
-        </h1>
+            </article>
 
-        <p>Our first custom WordPress theme.</p>
+        <?php endwhile; ?>
 
-        <?php if (have_posts()) : ?>
+    <?php else : ?>
 
-            <?php while (have_posts()) : the_post(); ?>
+        <p>No content found.</p>
 
-                <article>
+    <?php endif; ?>
 
-                    <h2><?php the_title(); ?></h2>
+</main>
 
-                    <?php the_content(); ?>
-
-                </article>
-
-            <?php endwhile; ?>
-
-        <?php endif; ?>
-
-    </main>
-
-    <?php wp_footer(); ?>
-
-</body>
-
-</html>
+<?php get_footer(); ?>
