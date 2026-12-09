@@ -1,8 +1,8 @@
-<article id="post-<?php the_ID(); ?>" <?php post_class('post-card'); ?>>
+<article id="post-<?php the_ID(); ?>" <?php post_class(array('post-card', 'sa-card', 'sa-card--article')); ?>>
 
     <?php if (has_post_thumbnail()) : ?>
 
-        <a class="card-thumbnail"
+        <a class="sa-card__media"
            href="<?php echo esc_url(get_permalink()); ?>"
            aria-hidden="true"
            tabindex="-1">
@@ -13,15 +13,15 @@
 
     <?php endif; ?>
 
-    <div class="card-content">
+    <div class="sa-card__body">
 
-        <div class="card-category">
+        <div class="sa-card__category">
 
             <?php the_category(', '); ?>
 
         </div>
 
-        <h2 class="card-title">
+        <h2 class="sa-card__title">
 
             <a href="<?php echo esc_url(get_permalink()); ?>">
 
@@ -31,19 +31,19 @@
 
         </h2>
 
-        <div class="card-date">
+        <div class="sa-card__meta">
 
             <?php echo esc_html(get_the_date()); ?>
 
         </div>
 
-        <div class="card-excerpt">
+        <div class="sa-card__excerpt">
 
             <?php the_excerpt(); ?>
 
         </div>
 
-        <a class="read-more"
+        <a class="sa-button sa-button--text sa-card__action"
            href="<?php echo esc_url(get_permalink()); ?>">
 
             Read more &rarr;

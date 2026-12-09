@@ -95,3 +95,77 @@ GNU General Public License v2 or later.
 - Advanced responsive navigation.
 - Editorial homepage layout.
 - Featured images and visual content.
+
+## CSS component library
+
+The theme loads `variables.css → base.css → typography.css → components.css → layout.css → navigation.css`. Component classes use the `sa-` prefix to reduce collisions with WordPress and plugin styles. In the BEM naming convention, `sa-card` is a block, `sa-card__title` is one of its elements, and `sa-card--article` modifies the block. Apply a modifier alongside its block class.
+
+| Component | Classes and responsibilities |
+| --- | --- |
+| Buttons | `sa-button` provides the interactive base. Add one of `sa-button--primary` for the main action, `sa-button--secondary` for a bordered alternative, or `sa-button--text` for an inline-block text action. |
+| Cards | `sa-card` defines the surface and border. Add `sa-card--article` to crop media to 16:9. Use `sa-card__media`, `sa-card__body`, `sa-card__category`, `sa-card__title`, `sa-card__meta`, `sa-card__excerpt`, and `sa-card__action` as needed. The surrounding layout controls card widths and columns. |
+| Forms | Opt in with `sa-form`. Use `sa-form__field` to group a `sa-form__label` and `sa-form__control`. Apply the control class to a text-like input, textarea or select. The textarea resizes vertically and the select retains its native affordance. |
+| Section headings | `sa-section-heading` adds space below the heading group. Use `sa-section-heading__title` on a heading at the appropriate document level and `sa-section-heading__description` for optional supporting copy. |
+| Calls to action | `sa-cta` groups `sa-cta__label`, `sa-cta__title`, `sa-cta__description`, and a direct child with `sa-cta__action`. Combine the action class with a button variant. |
+
+### Portfolio section and card
+
+```html
+<section aria-labelledby="projects-title">
+    <header class="sa-section-heading">
+        <h2 id="projects-title" class="sa-section-heading__title">Projects</h2>
+        <p class="sa-section-heading__description">Selected interiors.</p>
+    </header>
+
+    <article class="sa-card">
+        <div class="sa-card__body">
+            <h3 class="sa-card__title"><a href="/projects/studio/">Studio renovation</a></h3>
+            <p class="sa-card__excerpt">A workspace for two designers.</p>
+            <a class="sa-card__action sa-button sa-button--text" href="/projects/studio/">
+                View the project
+            </a>
+        </div>
+    </article>
+</section>
+```
+
+### Service CTA
+
+```html
+<section class="sa-cta" aria-labelledby="estimate-title">
+    <p class="sa-cta__label">Services</p>
+    <h2 id="estimate-title" class="sa-cta__title">Plan your renovation</h2>
+    <p class="sa-cta__description">Tell us about your project.</p>
+    <a class="sa-cta__action sa-button sa-button--primary" href="/contact/">
+        Request an estimate
+    </a>
+</section>
+```
+
+### Opt-in contact fields
+
+```html
+<div class="sa-form">
+    <div class="sa-form__field">
+        <label class="sa-form__label" for="project-email">Email</label>
+        <input class="sa-form__control" id="project-email" name="email" type="email"
+               autocomplete="email">
+    </div>
+    <div class="sa-form__field">
+        <label class="sa-form__label" for="project-type">Project type</label>
+        <select class="sa-form__control" id="project-type" name="project_type">
+            <option value="interior">Interior design</option>
+            <option value="retail">Retail design</option>
+        </select>
+    </div>
+    <div class="sa-form__field">
+        <label class="sa-form__label" for="project-details">Project details</label>
+        <textarea class="sa-form__control" id="project-details" name="details"></textarea>
+    </div>
+    <button class="sa-button sa-button--secondary" type="button">Preview</button>
+</div>
+```
+
+Use anchors with valid destinations for navigation and native buttons for actions within the current page. Associate each label with a unique control ID. The contact fields are a markup example. Field validation, submission and the preview behavior belong to the project that adopts them.
+
+To reuse the library in another WordPress theme, enqueue a token stylesheet and the theme's base typography before `components.css`. Keep the `--color-*`, `--spacing-*` and other referenced token names available, then adjust their values to the destination theme. Use that theme's layout classes for grids and responsive behavior. When porting the Studio Archive typography itself, copy its local fonts and license files along with the typography stylesheet.

@@ -10,7 +10,8 @@ function studio_archive_enqueue_assets() {
         'variables'  => array(),
         'base'       => array('studio-archive-variables'),
         'typography' => array('studio-archive-base'),
-        'layout'     => array('studio-archive-typography'),
+        'components' => array('studio-archive-typography'),
+        'layout'     => array('studio-archive-components'),
         'navigation' => array('studio-archive-layout'),
     );
 

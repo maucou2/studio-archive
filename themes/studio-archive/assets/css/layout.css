@@ -97,73 +97,12 @@
 
 /* Blog */
 
-.blog-header {
-    margin-bottom: var(--spacing-section);
-}
-
-.blog-header h2 {
-    margin-bottom: var(--spacing-compact);
-}
-
 .posts-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--spacing-lg);
 }
 
-
-/* Post card */
-
-.post-card {
-    background-color: var(--color-surface);
-    border: var(--border-width) solid var(--color-border);
-    overflow: hidden;
-}
-
-.card-thumbnail {
-    display: block;
-}
-
-.card-thumbnail img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-}
-
-.card-content {
-    padding: var(--spacing-lg);
-}
-
-.card-category a {
-    color: var(--color-accent-dark);
-}
-
-.card-title {
-    overflow-wrap: break-word;
-}
-
-.card-title a {
-    color: var(--color-primary);
-}
-
-.card-title a:hover {
-    color: var(--color-accent-dark);
-}
-
-.card-date {
-    color: var(--color-muted);
-}
-
-.card-excerpt {
-    overflow-wrap: break-word;
-}
-
-.read-more {
-    display: inline-block;
-    color: var(--color-accent-dark);
-    margin-top: var(--spacing-compact);
-}
 
 .blog-pagination {
     margin-top: var(--spacing-section);
@@ -198,33 +137,6 @@
     max-width: var(--content-width);
 }
 
-.hero-label {
-    display: block;
-    color: var(--color-accent-dark);
-}
-
-.hero-title {
-    margin: var(--spacing-lg) 0;
-}
-
-.hero-description {
-    color: var(--color-muted);
-}
-
-.hero-button {
-    display: inline-block;
-    padding: var(--spacing-md) 28px;
-    margin-top: var(--spacing-lg);
-    background-color: var(--color-primary);
-    color: var(--color-white);
-    transition: background-color var(--transition-normal);
-}
-
-.hero-button:hover,
-.hero-button:focus-visible {
-    background-color: var(--color-accent-dark);
-}
-
 .home-introduction {
     padding: var(--spacing-section) 0;
     border-top: var(--border-width) solid var(--color-border);
@@ -240,16 +152,11 @@
 
 /* Archive pages */
 
-.archive-header {
-    margin-bottom: var(--spacing-section);
-}
-
 .archive-title {
     margin-bottom: var(--spacing-md);
 }
 
 .archive-description {
-    color: var(--color-muted);
     max-width: var(--content-width);
 }
 
@@ -265,12 +172,7 @@
     color: var(--color-accent);
 }
 
-.error-title {
-    margin: var(--spacing-lg) 0;
-}
-
 .error-description {
     max-width: 500px;
     margin: 0 auto;
-    color: var(--color-muted);
 }

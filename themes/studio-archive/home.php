@@ -2,9 +2,9 @@
 
 <main class="site-container site-main">
 
-    <header class="blog-header">
+    <header class="blog-header sa-section-heading">
 
-        <h2>Blog</h2>
+        <h2 class="sa-section-heading__title">Blog</h2>
 
         <p>Our latest articles.</p>
 

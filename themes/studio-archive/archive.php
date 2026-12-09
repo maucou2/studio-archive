@@ -2,15 +2,15 @@
 
 <main class="site-container site-main">
 
-    <header class="archive-header">
+    <header class="archive-header sa-section-heading">
 
         <?php the_archive_title(
-            '<h2 class="archive-title">',
+            '<h2 class="archive-title sa-section-heading__title">',
             '</h2>'
         ); ?>
 
         <?php the_archive_description(
-            '<div class="archive-description">',
+            '<div class="archive-description sa-section-heading__description">',
             '</div>'
         ); ?>
 

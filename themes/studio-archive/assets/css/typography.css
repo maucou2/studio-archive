@@ -70,17 +70,13 @@ body {
 }
 
 .site-title a,
-.primary-menu a,
-.card-title a,
-.read-more,
-.hero-button {
+.primary-menu a {
     text-decoration: none;
 }
 
 /* Articles and cards */
 
-.post-title,
-.blog-header h2 {
+.post-title {
     font-size: var(--font-size-title);
 }
 
@@ -97,33 +93,7 @@ body {
     text-wrap: pretty;
 }
 
-.card-category a,
-.hero-label {
-    font-size: var(--font-size-xs);
-    text-transform: uppercase;
-}
-
-.card-title {
-    font-size: var(--font-size-xl);
-}
-
-.card-date {
-    font-size: 13px;
-}
-
-.card-excerpt {
-    line-height: var(--line-height-body);
-}
-
-.read-more {
-    font-weight: var(--font-weight-semibold);
-}
-
 /* Hero, archives, and error page */
-
-.hero-label {
-    letter-spacing: 3px;
-}
 
 .hero-title {
     font-size: clamp(var(--font-size-title), 6vw, var(--font-size-4xl));
@@ -133,12 +103,6 @@ body {
 
 .hero-description {
     font-size: var(--font-size-lg);
-}
-
-.hero-description,
-.archive-description,
-.error-description {
-    line-height: var(--line-height-description);
 }
 
 .archive-title {
