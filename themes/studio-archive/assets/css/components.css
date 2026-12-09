@@ -2,6 +2,8 @@
 
 .sa-button {
     display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     padding: 0;
     border: 0;
     background: none;
@@ -54,6 +56,7 @@
 
 .sa-card {
     overflow: hidden;
+    overflow-wrap: anywhere;
     border: var(--border-width) solid var(--color-border);
     background-color: var(--color-surface);
 }
@@ -84,7 +87,6 @@
 
 .sa-card__title {
     font-size: var(--font-size-xl);
-    overflow-wrap: break-word;
 }
 
 .sa-card__title a {
@@ -103,7 +105,6 @@
 
 .sa-card__excerpt {
     line-height: var(--line-height-body);
-    overflow-wrap: break-word;
 }
 
 .sa-card__action {
@@ -114,12 +115,14 @@
 
 .sa-form .sa-form__field {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-sm);
     margin-bottom: var(--spacing-md);
 }
 
 .sa-form .sa-form__label {
     font-weight: var(--font-weight-semibold);
+    overflow-wrap: anywhere;
 }
 
 .sa-form .sa-form__control {

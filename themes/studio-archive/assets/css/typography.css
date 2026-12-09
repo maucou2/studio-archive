@@ -28,6 +28,7 @@ body {
     font-family: var(--font-heading);
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-heading);
+    overflow-wrap: anywhere;
 }
 
 :where(h1) {
@@ -118,16 +119,4 @@ body {
 
 .error-title {
     font-size: clamp(var(--font-size-title-sm), 5vw, var(--font-size-3xl));
-}
-
-/* Responsive typography */
-
-@media (max-width: 768px) {
-    .site-title {
-        font-size: var(--font-size-2xl);
-    }
-
-    .post-title {
-        font-size: var(--font-size-title-sm);
-    }
 }

@@ -1,0 +1,44 @@
+/* Desktop-first overrides, from wider to narrower viewports. */
+
+@media (max-width: 1024px) {
+    .posts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .site-title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .post-title {
+        font-size: var(--font-size-title-sm);
+    }
+
+    .hero {
+        padding: var(--spacing-section) 0;
+    }
+
+    .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .site-navigation .primary-menu {
+        gap: var(--spacing-md);
+    }
+}
+
+@media (max-width: 600px) {
+    .site-container {
+        padding-inline: var(--spacing-md);
+    }
+
+    .posts-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .error-page {
+        padding-inline: 0;
+    }
+}

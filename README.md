@@ -98,7 +98,7 @@ GNU General Public License v2 or later.
 
 ## CSS component library
 
-The theme loads `variables.css → base.css → typography.css → components.css → layout.css → navigation.css`. Component classes use the `sa-` prefix to reduce collisions with WordPress and plugin styles. In the BEM naming convention, `sa-card` is a block, `sa-card__title` is one of its elements, and `sa-card--article` modifies the block. Apply a modifier alongside its block class.
+The theme loads `variables.css → base.css → typography.css → components.css → layout.css → navigation.css → responsive.css`. Component classes use the `sa-` prefix to reduce collisions with WordPress and plugin styles. In the BEM naming convention, `sa-card` is a block, `sa-card__title` is one of its elements, and `sa-card--article` modifies the block. Apply a modifier alongside its block class.
 
 | Component | Classes and responsibilities |
 | --- | --- |
@@ -169,3 +169,20 @@ The theme loads `variables.css → base.css → typography.css → components.cs
 Use anchors with valid destinations for navigation and native buttons for actions within the current page. Associate each label with a unique control ID. The contact fields are a markup example. Field validation, submission and the preview behavior belong to the project that adopts them.
 
 To reuse the library in another WordPress theme, enqueue a token stylesheet and the theme's base typography before `components.css`. Keep the `--color-*`, `--spacing-*` and other referenced token names available, then adjust their values to the destination theme. Use that theme's layout classes for grids and responsive behavior. When porting the Studio Archive typography itself, copy its local fonts and license files along with the typography stylesheet.
+
+## Responsive layout
+
+The theme uses a Desktop First cascade. Typography, layout, components and navigation define the default styles. `responsive.css` loads last and contains viewport-width overrides, ordered from the widest to the narrowest threshold.
+
+| Viewport width | Blog and archive grid | Other changes |
+| --- | --- | --- |
+| Above 1024px | Three columns | Default layout and typography |
+| More than 768px through 1024px | Two columns | Default header, typography and hero |
+| More than 600px through 768px | Two columns | Stacked header, tighter menu gaps, smaller site and post titles, and reduced hero padding |
+| 600px or less | One column | The 768px adjustments still apply, with 16px container gutters and a single layer of horizontal padding on the 404 page |
+
+A `max-width` query includes its boundary, and smaller viewports can match several queries. The later rule wins when two rules of equal specificity set the same property. The 600px grid rule therefore supersedes the 1024px rule. Mobile First uses narrow-screen defaults and adds wider layouts with `min-width` queries.
+
+Keep fluid values such as title sizes defined with `clamp()` with their base rules. Keep safeguards that apply at any width with their respective module, including shrinkable Flexbox items and code blocks that scroll within the article. Keep focus rules with the base or component styles.
+
+To add a responsive rule, start at the width where the content needs the adjustment and reuse an existing breakpoint when it fits. Add the smallest necessary override in `responsive.css`, with the same selector specificity as its base rule. Check the widths just below, at and just above the threshold. For horizontal overflow, identify the element whose content exceeds its available width. Allow it to shrink, wrap or scroll within a local container as appropriate.

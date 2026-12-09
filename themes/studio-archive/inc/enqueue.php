@@ -13,6 +13,7 @@ function studio_archive_enqueue_assets() {
         'components' => array('studio-archive-typography'),
         'layout'     => array('studio-archive-components'),
         'navigation' => array('studio-archive-layout'),
+        'responsive' => array('studio-archive-navigation'),
     );
 
     foreach ($styles as $name => $dependencies) {
