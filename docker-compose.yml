@@ -33,6 +33,12 @@ services:
     volumes:
       - wordpress_data:/var/www/html
       - ./themes/studio-archive:/var/www/html/wp-content/themes/studio-archive
+      - type: bind
+        source: ./docker/php/custom.ini
+        target: /usr/local/etc/php/conf.d/zz-studio-archive.ini
+        read_only: true
+        bind:
+          create_host_path: false
 
 volumes:
   mysql_data:

@@ -186,3 +186,55 @@ A `max-width` query includes its boundary, and smaller viewports can match sever
 Keep fluid values such as title sizes defined with `clamp()` with their base rules. Keep safeguards that apply at any width with their respective module, including shrinkable Flexbox items and code blocks that scroll within the article. Keep focus rules with the base or component styles.
 
 To add a responsive rule, start at the width where the content needs the adjustment and reuse an existing breakpoint when it fits. Add the smallest necessary override in `responsive.css`, with the same selector specificity as its base rule. Check the widths just below, at and just above the threshold. For horizontal overflow, identify the element whose content exceeds its available width. Allow it to shrink, wrap or scroll within a local container as appropriate.
+
+## PHP upload configuration
+
+The WordPress service loads [docker/php/custom.ini](docker/php/custom.ini) through
+a read-only bind mount at `/usr/local/etc/php/conf.d/zz-studio-archive.ini`. The
+PHP image scans this directory for configuration fragments in filename order.
+The existing named volumes continue to hold WordPress and database data.
+
+| Setting | Value | Purpose |
+| --- | --- | --- |
+| `upload_max_filesize` | `32M` | Maximum size of a single uploaded file. |
+| `post_max_size` | `64M` | Maximum size of the entire POST body, including all files, form fields and multipart overhead. |
+| `memory_limit` | `256M` | Memory limit for a PHP script, including work such as reading and resizing an image. |
+| `max_execution_time` | `120` | PHP script execution time limit in seconds for web requests. |
+| `max_input_time` | `120` | Time PHP allows to parse request input, in seconds. |
+| `max_file_uploads` | `20` | Maximum number of files PHP accepts in one request. |
+
+Edit `docker/php/custom.ini` to change the limits. Keep `post_max_size` above
+`upload_max_filesize` to leave room for multipart overhead and other form
+fields. Multiple uploads share the same POST budget.
+
+Validate the Compose file and recreate only WordPress from the project root:
+
+```powershell
+docker compose config --quiet
+docker compose up -d --no-deps --force-recreate wordpress
+```
+
+Verify the loaded configuration and its values in PowerShell:
+
+```powershell
+docker compose exec -T wordpress php --ini
+
+@'
+<?php
+$settings = parse_ini_file('/usr/local/etc/php/conf.d/zz-studio-archive.ini', false, INI_SCANNER_RAW);
+if ($settings === false) { exit(1); }
+foreach ([
+    'upload_max_filesize', 'post_max_size', 'memory_limit',
+    'max_execution_time', 'max_input_time', 'max_file_uploads',
+] as $setting) {
+    printf("%s: ini=%s, CLI=%s\n", $setting, $settings[$setting], ini_get($setting));
+}
+'@ | docker compose exec -T wordpress php
+```
+
+The `ini` column shows the values in the mounted fragment and `CLI` shows the effective
+value for the command-line process. PHP CLI can apply different time limits.
+For web values, check **Tools → Site Health → Info → Server** in WordPress.
+Then open **Media → Add New**, confirm the displayed limit and try a supported
+image larger than 2 MiB and smaller than 32 MiB. Multisite settings, plugins or
+a reverse proxy can impose a lower limit.
