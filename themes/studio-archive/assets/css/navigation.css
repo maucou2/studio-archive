@@ -20,8 +20,6 @@
 
 .primary-menu a {
     color: var(--color-primary);
-    font-size: 15px;
-    text-decoration: none;
 
     transition: color var(--transition-normal);
 }
@@ -44,10 +42,6 @@
 
     .site-navigation .primary-menu {
         gap: var(--spacing-md);
-    }
-
-    .site-title {
-        font-size: var(--font-size-2xl);
     }
 
 }

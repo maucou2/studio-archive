@@ -24,9 +24,6 @@ body {
     padding: 0;
     background-color: var(--color-background);
     color: var(--color-primary);
-    font-family: var(--font-body);
-    font-size: var(--font-size-base);
-    line-height: var(--line-height-body);
 }
 
 

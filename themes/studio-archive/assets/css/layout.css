@@ -20,14 +20,11 @@
 }
 
 .site-title {
-    font-size: var(--font-size-title-lg);
-    font-weight: var(--font-weight-normal);
     margin: 0;
 }
 
 .site-title a {
     color: inherit;
-    text-decoration: none;
 }
 
 
@@ -47,7 +44,6 @@
 
 .site-footer p {
     margin: 0;
-    font-size: var(--font-size-sm);
     color: var(--color-muted);
 }
 
@@ -59,7 +55,6 @@
 }
 
 .post-title {
-    font-size: var(--font-size-title);
     margin-bottom: var(--spacing-md);
 }
 
@@ -67,7 +62,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-md);
-    font-size: var(--font-size-sm);
     color: var(--color-muted);
     margin-bottom: var(--spacing-lg);
 }
@@ -83,7 +77,6 @@
 }
 
 .entry-content {
-    line-height: 1.8;
     overflow-wrap: break-word;
 }
 
@@ -96,19 +89,10 @@
     margin-top: var(--spacing-xl);
     padding-top: var(--spacing-md);
     border-top: var(--border-width) solid var(--color-border);
-    font-size: var(--font-size-sm);
 }
 
 .entry-footer a {
     color: var(--color-accent-dark);
-}
-
-@media (max-width: 768px) {
-
-    .post-title {
-        font-size: var(--font-size-title-sm);
-    }
-
 }
 
 /* Blog */
@@ -118,7 +102,6 @@
 }
 
 .blog-header h2 {
-    font-size: var(--font-size-title);
     margin-bottom: var(--spacing-compact);
 }
 
@@ -154,18 +137,14 @@
 
 .card-category a {
     color: var(--color-accent-dark);
-    font-size: var(--font-size-xs);
-    text-transform: uppercase;
 }
 
 .card-title {
-    font-size: var(--font-size-xl);
     overflow-wrap: break-word;
 }
 
 .card-title a {
     color: var(--color-primary);
-    text-decoration: none;
 }
 
 .card-title a:hover {
@@ -174,19 +153,15 @@
 
 .card-date {
     color: var(--color-muted);
-    font-size: 13px;
 }
 
 .card-excerpt {
-    line-height: var(--line-height-body);
     overflow-wrap: break-word;
 }
 
 .read-more {
     display: inline-block;
     color: var(--color-accent-dark);
-    font-weight: var(--font-weight-semibold);
-    text-decoration: none;
     margin-top: var(--spacing-compact);
 }
 
@@ -225,22 +200,14 @@
 
 .hero-label {
     display: block;
-    font-size: var(--font-size-xs);
-    letter-spacing: 3px;
-    text-transform: uppercase;
     color: var(--color-accent-dark);
 }
 
 .hero-title {
-    font-size: clamp(var(--font-size-title), 6vw, var(--font-size-4xl));
-    font-weight: var(--font-weight-normal);
-    line-height: 1.1;
     margin: var(--spacing-lg) 0;
 }
 
 .hero-description {
-    font-size: var(--font-size-lg);
-    line-height: var(--line-height-description);
     color: var(--color-muted);
 }
 
@@ -250,7 +217,6 @@
     margin-top: var(--spacing-lg);
     background-color: var(--color-primary);
     color: var(--color-white);
-    text-decoration: none;
     transition: background-color var(--transition-normal);
 }
 
@@ -279,13 +245,11 @@
 }
 
 .archive-title {
-    font-size: clamp(var(--font-size-title-sm), 4vw, var(--font-size-title-lg));
     margin-bottom: var(--spacing-md);
 }
 
 .archive-description {
     color: var(--color-muted);
-    line-height: var(--line-height-description);
     max-width: var(--content-width);
 }
 
@@ -298,14 +262,10 @@
 
 .error-code {
     display: block;
-    font-size: clamp(80px, 15vw, 160px);
-    font-weight: var(--font-weight-normal);
-    line-height: 1;
     color: var(--color-accent);
 }
 
 .error-title {
-    font-size: clamp(var(--font-size-title-sm), 5vw, var(--font-size-3xl));
     margin: var(--spacing-lg) 0;
 }
 
@@ -313,5 +273,4 @@
     max-width: 500px;
     margin: 0 auto;
     color: var(--color-muted);
-    line-height: var(--line-height-description);
 }
