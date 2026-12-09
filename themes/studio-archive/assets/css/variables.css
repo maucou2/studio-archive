@@ -1,0 +1,92 @@
+:root {
+
+    /* ========================================
+       Colors
+    ======================================== */
+
+    --color-background: #f4f1ea;
+    --color-surface: #ffffff;
+    --color-primary: #222222;
+    --color-accent: #9c7652;
+    --color-accent-dark: #795638;
+    --color-muted: #666666;
+    --color-border: #dedad3;
+    --color-white: #ffffff;
+
+
+    /* ========================================
+       Typography
+    ======================================== */
+
+    --font-heading: Arial, Helvetica, sans-serif;
+    --font-body: Arial, Helvetica, sans-serif;
+
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-base: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 24px;
+    --font-size-2xl: 32px;
+    --font-size-3xl: 48px;
+    --font-size-4xl: 72px;
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --line-height-heading: 1.2;
+    --line-height-body: 1.6;
+
+
+    /* ========================================
+       Spacing
+    ======================================== */
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+    --spacing-3xl: 64px;
+    --spacing-4xl: 96px;
+    --spacing-5xl: 128px;
+
+
+    /* ========================================
+       Layout
+    ======================================== */
+
+    --container-width: 1200px;
+    --container-padding: 24px;
+    --content-width: 860px;
+
+
+    /* ========================================
+       Borders
+    ======================================== */
+
+    --border-width: 1px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+
+
+    /* ========================================
+       Shadows
+    ======================================== */
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+
+    /* ========================================
+       Transitions
+    ======================================== */
+
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 400ms ease;
+
+}

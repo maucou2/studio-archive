@@ -1,9 +1,67 @@
 /* Global styles */
 
+/* ========================================
+   Reset
+======================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+}
+
+
+/* ========================================
+   Body
+======================================== */
+
 body {
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f5f2ed;
-    color: #222222;
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-body);
+}
+
+
+/* ========================================
+   Media
+======================================== */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ========================================
+   Forms
+======================================== */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+
+/* ========================================
+   Accessibility
+======================================== */
+
+:focus-visible {
+    outline: 2px solid var(--color-accent-dark);
+    outline-offset: 4px;
 }

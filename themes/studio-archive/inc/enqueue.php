@@ -3,39 +3,28 @@
 function studio_archive_enqueue_assets() {
 
     $theme_uri = get_template_directory_uri();
+    $theme_dir = get_template_directory();
+    $theme_version = wp_get_theme()->get('Version');
 
-    $version = wp_get_theme()->get('Version');
-
-
-    // Base styles
-
-    wp_enqueue_style(
-        'studio-archive-base',
-        $theme_uri . '/assets/css/base.css',
-        array(),
-        $version
+    $styles = array(
+        'variables'  => array(),
+        'base'       => array('studio-archive-variables'),
+        'layout'     => array('studio-archive-base'),
+        'navigation' => array('studio-archive-layout'),
     );
 
+    foreach ($styles as $name => $dependencies) {
+        $relative_path = '/assets/css/' . $name . '.css';
+        $file_path = $theme_dir . $relative_path;
+        $modified_at = is_file($file_path) ? filemtime($file_path) : false;
 
-    // Layout styles
-
-    wp_enqueue_style(
-        'studio-archive-layout',
-        $theme_uri . '/assets/css/layout.css',
-        array('studio-archive-base'),
-        $version
-    );
-
-
-    // Navigation styles
-
-    wp_enqueue_style(
-        'studio-archive-navigation',
-        $theme_uri . '/assets/css/navigation.css',
-        array('studio-archive-layout'),
-        $version
-    );
-
+        wp_enqueue_style(
+            'studio-archive-' . $name,
+            $theme_uri . $relative_path,
+            $dependencies,
+            $modified_at === false ? $theme_version : (string) $modified_at
+        );
+    }
 }
 
 add_action(
