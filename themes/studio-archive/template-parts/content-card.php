@@ -8,7 +8,17 @@
            aria-hidden="true"
            tabindex="-1">
 
-            <?php the_post_thumbnail('medium_large'); ?>
+            <?php
+            $image_attributes = array(
+                'sizes' => $args['image_sizes'] ?? '(max-width: 600px) calc(100vw - 34px), (max-width: 1024px) calc(50vw - 34px), (max-width: 1100px) calc((100vw - 94px) / 3), 336px',
+            );
+
+            if (!empty($args['lazy_load_image'])) {
+                $image_attributes['loading'] = 'lazy';
+            }
+
+            the_post_thumbnail('medium_large', $image_attributes);
+            ?>
 
         </a>
 

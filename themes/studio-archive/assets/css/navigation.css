@@ -34,7 +34,7 @@
 .primary-menu a:hover,
 .primary-menu a:focus-visible,
 .primary-menu .current-menu-item > a {
-    color: var(--color-accent);
+    color: var(--color-accent-dark);
 }
 
 .navigation-toggle[hidden],

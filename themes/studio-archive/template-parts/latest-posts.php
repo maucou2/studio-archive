@@ -10,11 +10,14 @@ $latest_posts = new WP_Query(array(
 ));
 
 $grid_class = 'posts-grid';
+$card_args = array('heading_level' => 3, 'lazy_load_image' => true);
 
 if ($latest_posts->post_count === 1) {
     $grid_class .= ' posts-grid--single';
+    $card_args['image_sizes'] = '(max-width: 600px) calc(100vw - 34px), (max-width: 840px) calc(100vw - 42px), 798px';
 } elseif ($latest_posts->post_count === 2) {
     $grid_class .= ' posts-grid--pair';
+    $card_args['image_sizes'] = '(max-width: 600px) calc(100vw - 34px), (max-width: 1100px) calc(50vw - 34px), 516px';
 }
 ?>
 
@@ -33,7 +36,7 @@ if ($latest_posts->post_count === 1) {
             <?php while ($latest_posts->have_posts()) : ?>
                 <?php
                 $latest_posts->the_post();
-                get_template_part('template-parts/content-card', null, array('heading_level' => 3));
+                get_template_part('template-parts/content-card', null, $card_args);
                 ?>
             <?php endwhile; ?>
         </div>

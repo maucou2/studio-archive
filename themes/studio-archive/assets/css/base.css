@@ -62,3 +62,26 @@ select {
     outline: 2px solid var(--color-accent-dark);
     outline-offset: 4px;
 }
+
+.skip-link {
+    position: fixed;
+    inset-block-start: calc(var(--wp-admin--admin-bar--height, 0px) + var(--spacing-sm));
+    inset-inline-start: var(--spacing-md);
+    z-index: 1;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    clip-path: inset(50%);
+}
+
+.skip-link:focus {
+    clip-path: none;
+}
+
+#main-content {
+    scroll-margin-block-start: var(--wp-admin--admin-bar--height, 0px);
+}
+
+#main-content:focus-visible {
+    outline-offset: calc(-1 * var(--spacing-xs));
+}

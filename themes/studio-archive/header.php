@@ -16,6 +16,8 @@
 
     <?php wp_body_open(); ?>
 
+    <a class="skip-link" href="#main-content"><?php esc_html_e('Skip to content', 'studio-archive'); ?></a>
+
     <header class="site-header">
 
         <div class="site-container header-container">

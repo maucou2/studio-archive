@@ -1,7 +1,10 @@
 <?php
 $page = $args['page'] ?? null;
 $url = $page ? get_permalink($page) : '';
-$image = $page ? get_the_post_thumbnail($page, 'large', array('loading' => 'lazy')) : '';
+$image = $page ? get_the_post_thumbnail($page, 'large', array(
+    'loading' => 'lazy',
+    'sizes' => '(max-width: 600px) calc(100vw - 80px), (max-width: 768px) calc(100vw - 120px), (max-width: 1100px) calc(50vw - 76px), 474px',
+)) : '';
 ?>
 
 <section class="home-section home-about<?php echo $image ? ' home-about--with-media' : ''; ?>"

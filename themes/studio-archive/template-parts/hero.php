@@ -3,7 +3,7 @@ $image = is_page()
     ? get_the_post_thumbnail(get_queried_object_id(), 'large', array(
         'loading' => 'eager',
         'fetchpriority' => 'high',
-        'sizes' => '(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 550px',
+        'sizes' => '(max-width: 600px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 40px), (max-width: 1100px) calc(50vw - 36px), 514px',
     ))
     : '';
 ?>

@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-<main class="site-container site-main">
+<main id="main-content" class="site-container site-main" tabindex="-1">
 
     <header class="blog-header sa-section-heading">
 

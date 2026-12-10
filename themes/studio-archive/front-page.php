@@ -25,7 +25,7 @@ $posts_url = get_option('show_on_front') === 'page'
 get_header();
 ?>
 
-<main class="site-container site-main home-landing" id="main-content">
+<main id="main-content" class="site-container site-main home-landing" tabindex="-1">
     <?php
     get_template_part('template-parts/hero', null, array('url' => $portfolio_url));
     get_template_part('template-parts/featured-work', null, array('url' => $portfolio_url));
