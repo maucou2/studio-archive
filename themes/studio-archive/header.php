@@ -32,7 +32,20 @@
 
             <?php if (has_nav_menu('primary')) : ?>
 
-                <nav class="site-navigation"
+                <button class="navigation-toggle" type="button"
+                        aria-controls="primary-navigation" aria-expanded="true"
+                        aria-label="<?php esc_attr_e('Toggle primary menu', 'studio-archive'); ?>" hidden>
+                    <svg class="navigation-toggle__icon navigation-toggle__icon--menu"
+                         viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M3 6h18M3 12h18M3 18h18" />
+                    </svg>
+                    <svg class="navigation-toggle__icon navigation-toggle__icon--close"
+                         viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="m6 6 12 12M18 6 6 18" />
+                    </svg>
+                </button>
+
+                <nav id="primary-navigation" class="site-navigation"
                      aria-label="<?php esc_attr_e('Primary Menu', 'studio-archive'); ?>">
 
                     <?php

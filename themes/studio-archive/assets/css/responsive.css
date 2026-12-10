@@ -20,12 +20,32 @@
     }
 
     .header-container {
-        flex-direction: column;
-        align-items: flex-start;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 0;
+    }
+
+    .navigation-toggle {
+        margin-inline-start: var(--spacing-md);
+    }
+
+    .site-navigation {
+        grid-column: 1 / -1;
     }
 
     .site-navigation .primary-menu {
-        gap: var(--spacing-md);
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: var(--spacing-xs);
+    }
+
+    .primary-menu a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding-block: var(--spacing-xs);
     }
 }
 

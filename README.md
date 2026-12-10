@@ -178,7 +178,7 @@ The theme uses a Desktop First cascade. Typography, layout, components and navig
 | --- | --- | --- |
 | Above 1024px | Three columns | Default layout and typography |
 | More than 768px through 1024px | Two columns | Default header, typography and hero |
-| More than 600px through 768px | Two columns | Stacked header, tighter menu gaps, smaller site and post titles, and reduced hero padding |
+| More than 600px through 768px | Two columns | Title and menu toggle in the header, vertical mobile links, smaller site and post titles, and reduced hero padding |
 | 600px or less | One column | The 768px adjustments still apply, with 16px container gutters and a single layer of horizontal padding on the 404 page |
 
 A `max-width` query includes its boundary, and smaller viewports can match several queries. The later rule wins when two rules of equal specificity set the same property. The 600px grid rule therefore supersedes the 1024px rule. Mobile First uses narrow-screen defaults and adds wider layouts with `min-width` queries.
@@ -238,3 +238,34 @@ For web values, check **Tools → Site Health → Info → Server** in WordPress
 Then open **Media → Add New**, confirm the displayed limit and try a supported
 image larger than 2 MiB and smaller than 32 MiB. Multisite settings, plugins or
 a reverse proxy can impose a lower limit.
+
+## Mobile navigation
+
+The primary menu uses the WordPress menu assigned to the existing `primary`
+location. Above 768px, the links remain available in the desktop header.
+At 768px and below, the navigation expands vertically in the page flow.
+
+`header.php` renders a native button with the `navigation-toggle` class.
+Its `aria-controls` value matches the ID of the controlled `nav`, and
+`aria-expanded` reflects whether the links are visible. The SVG icons are
+decorative and CSS switches between them using that same attribute.
+`navigation.css` owns the control and visibility rules, and `responsive.css`
+owns the layout at the mobile breakpoint.
+
+The footer script validates the button, the target and its first link before
+showing the control. It uses `matchMedia` with the same breakpoint as the CSS.
+On mobile entry the menu closes, and on desktop entry the links become
+visible. Escape closes an open mobile menu and returns focus to the button.
+If a viewport change would hide the focused control or link, the script
+moves focus to a visible counterpart. The browser handles Tab, Enter and
+Space through native HTML behavior.
+
+The button starts hidden and the links start visible. When JavaScript is
+unavailable or the initialization guards fail, the links remain available,
+including in the stacked mobile layout.
+
+To reuse the disclosure in another theme, copy the button and navigation
+markup, the navigation script and the corresponding CSS rules. Give the
+controlled navigation a unique ID and use that value in `aria-controls`.
+Keep the CSS and JavaScript breakpoint in sync, use the destination theme's
+menu location and translation domain, and enqueue the script in the footer.
