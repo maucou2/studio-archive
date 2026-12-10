@@ -1,3 +1,4 @@
+<?php $card_heading_tag = ($args['heading_level'] ?? 2) === 3 ? 'h3' : 'h2'; ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class(array('post-card', 'sa-card', 'sa-card--article')); ?>>
 
     <?php if (has_post_thumbnail()) : ?>
@@ -21,7 +22,7 @@
 
         </div>
 
-        <h2 class="sa-card__title">
+        <<?php echo esc_attr($card_heading_tag); ?> class="sa-card__title">
 
             <a href="<?php echo esc_url(get_permalink()); ?>">
 
@@ -29,7 +30,7 @@
 
             </a>
 
-        </h2>
+        </<?php echo esc_attr($card_heading_tag); ?>>
 
         <div class="sa-card__meta">
 
@@ -46,7 +47,7 @@
         <a class="sa-button sa-button--text sa-card__action"
            href="<?php echo esc_url(get_permalink()); ?>">
 
-            Read more &rarr;
+            <?php esc_html_e('Read more', 'studio-archive'); ?> &rarr;
 
         </a>
 

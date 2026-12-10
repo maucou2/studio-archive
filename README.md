@@ -269,3 +269,37 @@ markup, the navigation script and the corresponding CSS rules. Give the
 controlled navigation a unique ID and use that value in `aria-controls`.
 Keep the CSS and JavaScript breakpoint in sync, use the destination theme's
 menu location and translation domain, and enqueue the script in the footer.
+
+## Editorial homepage
+
+`front-page.php` resolves publicly viewable destination pages and calls five
+template parts in order. Each part owns its markup and renders an optional link
+only when WordPress provides a permalink.
+
+| Template | Responsibility |
+| --- | --- |
+| `hero.php` | Main heading, portfolio link, optional featured image from the static homepage. |
+| `featured-work.php` | Institutional cards describing the studio's areas of work while the portfolio is in development. |
+| `about-preview.php` | Studio introduction, About link and optional featured image from About. |
+| `latest-posts.php` | Up to three published posts and a link to the page assigned as the posts page. |
+| `contact-cta.php` | Dark contact panel using the shared CTA and button styles. |
+
+The homepage copy is rendered by the theme. The Home page body remains stored
+in WordPress. To add editorial images, assign featured images to Home and About.
+Use a 4:5 portrait for the hero (for example, 1600 by 2000 pixels) and a 4:3
+landscape for About (1600 by 1200 pixels). Set alt text for informative images
+in the Media Library. The hero image loads eagerly. Both sections use their
+text-only layout when a featured image is unavailable.
+
+The article query sorts by publication date, skips sticky prioritization and
+omits pagination counts. Its loop passes heading level 3 to the shared article
+card; the blog and archive keep level 2. `wp_reset_postdata()` restores the
+global post after the loop. A text state covers zero results, and cards without
+a featured image render their text directly. One or two posts use a reduced
+column count.
+
+To reuse a section, copy its template and pass the expected values through
+`get_template_part()` arguments. Carry over the relevant layout rules along
+with `sa-card`, `sa-section-heading`, `sa-button` and `sa-cta` as needed.
+Keep the article card shared so that titles, metadata and links use the same
+WordPress data on the homepage and in the archive.

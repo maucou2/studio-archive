@@ -76,15 +76,15 @@
     height: auto;
 }
 
-:where(.entry-content, .home-introduction) {
+:where(.entry-content) {
     overflow-wrap: anywhere;
 }
 
-:where(.entry-content, .home-introduction) :where(iframe, embed, object) {
+:where(.entry-content) :where(iframe, embed, object) {
     max-width: 100%;
 }
 
-:where(.entry-content, .home-introduction) :where(pre, .wp-block-table) {
+:where(.entry-content) :where(pre, .wp-block-table) {
     max-width: 100%;
     overflow-x: auto;
 }
@@ -113,21 +113,109 @@
 }
 
 
-/* Hero section */
+/* Homepage */
 
-.hero {
-    padding: var(--spacing-section-lg) 0;
+.home-landing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-3xl);
 }
 
-.hero-content {
+.hero {
+    padding-block: var(--spacing-section-lg) var(--spacing-section);
+}
+
+.hero-content,
+.home-about__copy {
     max-width: var(--content-width);
 }
 
-.home-introduction {
-    padding: var(--spacing-section) 0;
-    border-top: var(--border-width) solid var(--color-border);
+.hero-description {
+    max-width: 48ch;
 }
 
+.hero--with-media,
+.home-about--with-media,
+.home-work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-xl);
+}
+
+.hero--with-media,
+.home-about--with-media {
+    align-items: center;
+}
+
+.home-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+}
+
+.home-about .home-media {
+    aspect-ratio: 4 / 3;
+}
+
+.home-media img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-section {
+    padding-block-start: var(--spacing-section);
+    border-top: var(--border-width) solid var(--color-border);
+    overflow-wrap: anywhere;
+}
+
+.home-section__link {
+    margin-block-start: var(--spacing-lg);
+}
+
+.home-about,
+.home-contact {
+    padding: var(--spacing-section);
+    border-top: 0;
+}
+
+.home-about {
+    background-color: var(--color-surface);
+}
+
+.home-about .sa-section-heading {
+    margin-block-end: var(--spacing-md);
+}
+
+.home-latest .posts-grid--single {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: var(--content-width);
+}
+
+.posts-grid--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home-contact {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.home-contact .sa-cta__title {
+    margin-block-start: 0;
+}
+
+.home-contact .sa-cta__description {
+    max-width: 60ch;
+    color: var(--color-white);
+}
+
+.home-contact .sa-button:focus-visible {
+    outline-color: var(--color-white);
+}
 
 /* Archive pages */
 

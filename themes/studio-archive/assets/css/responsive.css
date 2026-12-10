@@ -19,6 +19,16 @@
         padding: var(--spacing-section) 0;
     }
 
+    .hero--with-media,
+    .home-about--with-media {
+        display: block;
+    }
+
+    .hero--with-media > .home-media,
+    .home-about--with-media > .home-media {
+        margin-block-start: var(--spacing-xl);
+    }
+
     .header-container {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
@@ -50,6 +60,19 @@
 }
 
 @media (max-width: 600px) {
+    .home-landing {
+        gap: var(--spacing-section);
+    }
+
+    .home-work-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-about,
+    .home-contact {
+        padding: var(--spacing-lg);
+    }
+
     .site-container {
         padding-inline: var(--spacing-md);
     }

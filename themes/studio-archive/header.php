@@ -20,7 +20,8 @@
 
         <div class="site-container header-container">
 
-            <h1 class="site-title">
+            <?php $site_title_tag = is_front_page() ? 'p' : 'h1'; ?>
+            <<?php echo esc_attr($site_title_tag); ?> class="site-title">
 
                 <a href="<?php echo esc_url(home_url('/')); ?>">
 
@@ -28,7 +29,7 @@
 
                 </a>
 
-            </h1>
+            </<?php echo esc_attr($site_title_tag); ?>>
 
             <?php if (has_nav_menu('primary')) : ?>
 
