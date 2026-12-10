@@ -3,39 +3,45 @@
 function studio_archive_enqueue_assets() {
 
     $theme_uri = get_template_directory_uri();
+    $theme_dir = get_template_directory();
+    $theme_version = wp_get_theme()->get('Version');
 
-    $version = wp_get_theme()->get('Version');
+    $asset_version = static function ($relative_path) use ($theme_dir, $theme_version) {
+        $file_path = $theme_dir . $relative_path;
+        $modified_at = is_file($file_path) ? filemtime($file_path) : false;
 
+        return $modified_at === false ? $theme_version : (string) $modified_at;
+    };
 
-    // Base styles
-
-    wp_enqueue_style(
-        'studio-archive-base',
-        $theme_uri . '/assets/css/base.css',
-        array(),
-        $version
+    $styles = array(
+        'variables'  => array(),
+        'base'       => array('studio-archive-variables'),
+        'typography' => array('studio-archive-base'),
+        'components' => array('studio-archive-typography'),
+        'layout'     => array('studio-archive-components'),
+        'navigation' => array('studio-archive-layout'),
+        'responsive' => array('studio-archive-navigation'),
     );
 
+    foreach ($styles as $name => $dependencies) {
+        $relative_path = '/assets/css/' . $name . '.css';
 
-    // Layout styles
+        wp_enqueue_style(
+            'studio-archive-' . $name,
+            $theme_uri . $relative_path,
+            $dependencies,
+            $asset_version($relative_path)
+        );
+    }
 
-    wp_enqueue_style(
-        'studio-archive-layout',
-        $theme_uri . '/assets/css/layout.css',
-        array('studio-archive-base'),
-        $version
-    );
-
-
-    // Navigation styles
-
-    wp_enqueue_style(
+    $navigation_script = '/assets/js/navigation.js';
+    wp_enqueue_script(
         'studio-archive-navigation',
-        $theme_uri . '/assets/css/navigation.css',
-        array('studio-archive-layout'),
-        $version
+        $theme_uri . $navigation_script,
+        array(),
+        $asset_version($navigation_script),
+        true
     );
-
 }
 
 add_action(

@@ -1,10 +1,10 @@
 <?php get_header(); ?>
 
-<main class="site-container site-main">
+<main id="main-content" class="site-container site-main" tabindex="-1">
 
-    <header class="blog-header">
+    <header class="blog-header sa-section-heading">
 
-        <h2>Blog</h2>
+        <h2 class="sa-section-heading__title">Blog</h2>
 
         <p>Our latest articles.</p>
 

@@ -30,7 +30,9 @@
 
         <div class="post-thumbnail">
 
-            <?php the_post_thumbnail('large'); ?>
+            <?php the_post_thumbnail('large', array(
+                'sizes' => '(max-width: 600px) calc(100vw - 32px), (max-width: 840px) calc(100vw - 40px), 800px',
+            )); ?>
 
         </div>
 

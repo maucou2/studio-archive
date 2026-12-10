@@ -16,11 +16,14 @@
 
     <?php wp_body_open(); ?>
 
+    <a class="skip-link" href="#main-content"><?php esc_html_e('Skip to content', 'studio-archive'); ?></a>
+
     <header class="site-header">
 
         <div class="site-container header-container">
 
-            <h1 class="site-title">
+            <?php $site_title_tag = is_front_page() ? 'p' : 'h1'; ?>
+            <<?php echo esc_attr($site_title_tag); ?> class="site-title">
 
                 <a href="<?php echo esc_url(home_url('/')); ?>">
 
@@ -28,11 +31,24 @@
 
                 </a>
 
-            </h1>
+            </<?php echo esc_attr($site_title_tag); ?>>
 
             <?php if (has_nav_menu('primary')) : ?>
 
-                <nav class="site-navigation"
+                <button class="navigation-toggle" type="button"
+                        aria-controls="primary-navigation" aria-expanded="true"
+                        aria-label="<?php esc_attr_e('Toggle primary menu', 'studio-archive'); ?>" hidden>
+                    <svg class="navigation-toggle__icon navigation-toggle__icon--menu"
+                         viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M3 6h18M3 12h18M3 18h18" />
+                    </svg>
+                    <svg class="navigation-toggle__icon navigation-toggle__icon--close"
+                         viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="m6 6 12 12M18 6 6 18" />
+                    </svg>
+                </button>
+
+                <nav id="primary-navigation" class="site-navigation"
                      aria-label="<?php esc_attr_e('Primary Menu', 'studio-archive'); ?>">
 
                     <?php

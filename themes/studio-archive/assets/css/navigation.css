@@ -4,14 +4,21 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: var(--spacing-lg);
+}
+
+.site-title,
+.site-navigation {
+    min-width: 0;
+    max-width: 100%;
 }
 
 .site-navigation .primary-menu {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 24px;
+    overflow-wrap: anywhere;
+    gap: var(--spacing-lg);
 
     list-style: none;
     margin: 0;
@@ -19,38 +26,50 @@
 }
 
 .primary-menu a {
-    color: #333333;
-    font-size: 15px;
-    text-decoration: none;
+    color: var(--color-primary);
 
-    transition: color 0.2s ease;
+    transition: color var(--transition-normal);
 }
 
 .primary-menu a:hover,
-.primary-menu a:focus-visible {
-    color: #9c7652;
-}
-
+.primary-menu a:focus-visible,
 .primary-menu .current-menu-item > a {
-    color: #9c7652;
+    color: var(--color-accent-dark);
 }
 
+.navigation-toggle[hidden],
+.site-navigation[hidden] {
+    display: none;
+}
 
-/* Responsive navigation */
+.navigation-toggle:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: var(--spacing-sm);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    cursor: pointer;
+}
 
-@media (max-width: 768px) {
+.navigation-toggle:hover {
+    color: var(--color-accent-dark);
+}
 
-    .header-container {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+.navigation-toggle__icon {
+    width: var(--spacing-lg);
+    height: var(--spacing-lg);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
 
-    .site-navigation .primary-menu {
-        gap: 16px;
-    }
-
-    .site-title {
-        font-size: 32px;
-    }
-
+.navigation-toggle[aria-expanded="false"] .navigation-toggle__icon--close,
+.navigation-toggle[aria-expanded="true"] .navigation-toggle__icon--menu {
+    display: none;
 }
