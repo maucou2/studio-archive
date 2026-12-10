@@ -1,100 +1,105 @@
 # Studio Archive
 
-A custom editorial WordPress theme built from scratch,
-focused on architecture, visual merchandising, photography,
-and creative portfolios.
+A custom editorial WordPress theme focused on architecture, visual merchandising,
+photography, and creative portfolios.
 
-## Project Status
+## Project status
 
-Under development - v0.1.0
+**Current release — v0.3.0 · Visual Identity & Design System**
 
-## Technologies
+This release brings an editorial homepage, a token-based visual system, local
+variable fonts, reusable components, responsive navigation, and accessibility
+and image-loading improvements. The theme includes a dynamic blog, individual
+posts and pages, category and tag archives, pagination, and a custom 404 page.
+The Portfolio preview describes the studio's areas of work while the full
+portfolio gallery remains a future feature.
 
-- WordPress
-- PHP 8.3
-- HTML5
-- CSS3
-- JavaScript
-- MySQL 8.4
-- Docker
-- Git
+The previous release, `v0.2.0`, established the
+modular WordPress and Docker architecture.
 
-## Features
+## Architecture
 
-- Custom WordPress theme
-- Dynamic content rendering
-- Featured image support
-- Custom stylesheet
-- Docker development environment
+The local stack uses WordPress, PHP 8.3 with Apache, MySQL 8.4, and Docker
+Compose. The theme uses PHP templates, HTML, CSS, and vanilla JavaScript.
+Git tracks the project code and development configuration.
 
-## Getting Started
+```text
+studio-archive/
+├── .env.example
+├── docker-compose.yml
+├── docker/php/custom.ini
+└── themes/studio-archive/
+    ├── style.css              WordPress theme metadata
+    ├── functions.php          Loads the theme setup and asset modules
+    ├── inc/                   Theme support, menu registration, asset loading
+    ├── front-page.php         Editorial homepage composition
+    ├── template-parts/        Homepage sections and shared content templates
+    └── assets/
+        ├── css/               Tokens, base, typography, components, layout,
+        │                      navigation, and responsive overrides
+        ├── fonts/             Local WOFF2 files and their OFL notices
+        └── js/navigation.js   Mobile menu state and focus behavior
+```
 
-1. Copy .env.example to .env.
-2. Configure the environment variables.
-3. Start the Docker containers:
+## Local installation
 
+1. Install Docker with the Compose plugin and make sure the Docker engine is running.
+2. From the repository root, copy `.env.example` to `.env` and set local database
+   credentials. Keep `.env` and its local variants out of Git.
+3. Validate the configuration and start the services:
+
+   ```powershell
+   docker compose config --quiet
    docker compose up -d
+   ```
 
-4. Access http://localhost:8088.
+4. Open `http://localhost:8088/` by default. The host port is set by
+   `WORDPRESS_PORT`. The Compose file binds WordPress to `127.0.0.1` and leaves
+   MySQL on the Compose network.
+5. Complete WordPress setup on a fresh installation, activate **Studio Archive**,
+   and assign a menu to **Primary Menu**. For the demo layout, configure a
+   static Home page and a separate posts page in Reading Settings. Create or
+   import the public About, Portfolio and Contact pages using the slugs
+   `about`, `portfolio` and `contact`.
 
-## Roadmap
+Compose bind-mounts the theme from `themes/studio-archive/`. Named volumes keep
+WordPress files and MySQL data across container recreation. Pages, menus,
+posts, image attachments and alt text are WordPress data and must be configured
+or imported separately. See [PHP upload configuration](#php-upload-configuration)
+for the persistent PHP settings and verification commands.
 
-- [x] Development environment
-- [x] Initial WordPress theme
-- [ ] Header and footer
-- [ ] Responsive navigation
-- [ ] Custom homepage
-- [ ] Blog
-- [ ] Portfolio gallery
-- [ ] Book catalog
-- [ ] Custom administrative fields
-- [ ] SEO and accessibility
-- [ ] Automated testing
-- [ ] Production deployment
+### Content and backups
 
-## Author
+Git tracks the theme and development configuration. WordPress stores pages,
+posts, menus, settings, attachment metadata, and alt text in the database.
+Uploaded media files live separately in `wp-content/uploads/`. Before
+migrating or publishing an environment, make a database export and a copy of
+the uploads directory from the same point in time. Keep both backups outside
+Git, restrict access to them, and verify a restore in an isolated environment.
 
-Maucou
+## Development conventions
 
-## License
+- Use native WordPress APIs for URLs, content, images, and asset registration.
+  Escape dynamic values at output and mark interface text for translation.
+- Keep page composition in top-level templates and shared markup in
+  `template-parts/`. Keep width-based CSS overrides in `responsive.css`.
+- Use component classes with the `sa-` prefix and existing Design Tokens.
+  Check affected breakpoints and keyboard behavior alongside PHP lint,
+  public HTTP checks, and `git diff --check`.
 
-GNU General Public License v2 or later.
+## Design system
 
-## Version 0.2.0 — Modular Theme Architecture
+`variables.css` defines shared tokens for color, spacing, typography, widths,
+borders and motion. `base.css` defines global defaults and focus styles.
+`typography.css` sets the hierarchy and loads **Inter** for body and interface
+text and **Playfair Display** for headings. Both are locally hosted variable
+WOFF2 fonts with `font-display: swap`, fallback families, and accompanying
+SIL Open Font License notices.
 
-### Features
-
-- Custom WordPress theme built from scratch.
-- Docker-based development environment.
-- PHP 8.3 and MySQL 8.4.
-- Modular PHP architecture.
-- Modular CSS architecture.
-- Dynamic and responsive navigation menu.
-- Custom front page with reusable hero section.
-- Dynamic blog listing.
-- Reusable post cards.
-- Individual post template.
-- Custom page template.
-- Category and tag archive templates.
-- Custom 404 error page.
-- Post pagination.
-- SEO-friendly permalinks.
-- Reusable template components.
-
-### Validation
-
-- PHP syntax validation inside Docker.
-- Manual navigation and integration testing.
-- Desktop, tablet and mobile layout checks.
-
-### Next Release — v0.3.0
-
-- Professional visual identity.
-- Design system.
-- Typography and color palette.
-- Advanced responsive navigation.
-- Editorial homepage layout.
-- Featured images and visual content.
+The component library uses `sa-` names. The layout, navigation and responsive
+sheets compose those components and adapt them to the theme. See
+[Responsive layout](#responsive-layout) for the **1024px**, **768px** and
+**600px** breakpoints.
 
 ## CSS component library
 
@@ -276,13 +281,13 @@ menu location and translation domain, and enqueue the script in the footer.
 template parts in order. Each part owns its markup and renders an optional link
 only when WordPress provides a permalink.
 
-| Template | Responsibility |
-| --- | --- |
-| `hero.php` | Main heading, portfolio link, optional featured image from the static homepage. |
-| `featured-work.php` | Institutional cards describing the studio's areas of work while the portfolio is in development. |
-| `about-preview.php` | Studio introduction, About link and optional featured image from About. |
-| `latest-posts.php` | Up to three published posts and a link to the page assigned as the posts page. |
-| `contact-cta.php` | Dark contact panel using the shared CTA and button styles. |
+| Section | Template | Responsibility |
+| --- | --- | --- |
+| Hero | `hero.php` | Main heading, portfolio link, optional featured image from the static homepage. |
+| Selected Work | `featured-work.php` | Institutional cards describing the studio's areas of work while the portfolio is in development. |
+| About Preview | `about-preview.php` | Studio introduction, About link and optional featured image from About. |
+| Latest Articles | `latest-posts.php` | Up to three published posts and a link to the page assigned as the posts page. |
+| Contact CTA | `contact-cta.php` | Dark contact panel using the shared CTA and button styles. |
 
 The homepage copy is rendered by the theme. The Home page body remains stored
 in WordPress. To add editorial images, assign featured images to Home and About.
@@ -303,3 +308,108 @@ To reuse a section, copy its template and pass the expected values through
 with `sa-card`, `sa-section-heading`, `sa-button` and `sa-cta` as needed.
 Keep the article card shared so that titles, metadata and links use the same
 WordPress data on the homepage and in the archive.
+
+## Accessibility
+
+The **Skip to content** link sits before the main navigation, becomes visible
+when focused, and targets the focusable `#main-content` landmark on all primary
+templates, including the 404 page. Use Tab or Shift+Tab to move through controls.
+On mobile, Enter and Space activate the native menu button, and Escape closes
+the menu and restores focus to that button. When crossing the mobile breakpoint,
+the script moves focus if the focused button or link would be hidden.
+
+The button's `aria-controls` points to the navigation and `aria-expanded`
+tracks visibility. Without JavaScript, the menu links remain available and
+the toggle stays hidden. Menu hover, focus and current-page text use
+`--color-accent-dark`, which measures **6.56:1** against the white header.
+Assign descriptive alt text to informative images in the WordPress Media
+Library. Use empty alt text for decorative images.
+
+## Image delivery and caching
+
+`inc/enqueue.php` versions local CSS and JavaScript with `filemtime()` and
+falls back to the theme version when the file modification time is unavailable.
+The fonts are served with the theme. WordPress supplies responsive image
+candidates through `srcset`. The `sizes` attribute describes the expected display width
+at each breakpoint. The browser selects a candidate based on that width and
+the screen's pixel density.
+
+| Context | Loading behavior |
+| --- | --- |
+| Hero | `loading="eager"` and `fetchpriority="high"`. |
+| About Preview | `loading="lazy"`. |
+| Latest Articles on the homepage | `loading="lazy"` on card images. |
+| Blog and archive cards | WordPress applies its native loading and priority heuristics. |
+
+The developer converted the three original PNGs used in the demo to **WebP
+at quality 82**, preserving their original dimensions.
+
+| Original image | Before | After |
+| --- | ---: | ---: |
+| Hero | 2.78 MiB | approximately 228 KiB |
+| About | 2.60 MiB | approximately 209 KiB |
+| Article | 2.60 MiB | approximately 246 KiB |
+| Combined | 7.98 MiB | approximately 683 KiB |
+
+That is an approximate **91.6% reduction for the three source files**. It is
+separate from the network transfer size of a responsive variant.
+
+### Image optimization policy
+
+Keep a high-quality source and export photographic uploads as WebP when it
+preserves the intended detail. Use a suitable crop, retain only the dimensions
+needed for the layout and high-density displays, and check WordPress-generated
+variants. The following targets apply to a typical variant delivered to the
+browser. Treat them as review budgets and check image quality before reducing
+size further.
+
+| Image role | Target per delivered file |
+| --- | ---: |
+| Hero | Up to 300 KiB |
+| Institutional images, including About | Up to 250 KiB |
+| Featured images within articles | Up to 250 KiB |
+| Article cards | Up to 150 KiB |
+
+The PHP per-file and POST limits govern what the server accepts during an
+upload. Browser transfer weight depends on the encoded file WordPress serves
+and the candidate selected from `srcset`. A file that is within the upload
+limit can still exceed the performance budget. Verify the selected candidate
+and transferred bytes at mobile and desktop widths with the cache disabled.
+
+### Manual validation for v0.3.0
+
+The developer used Chrome DevTools locally with an emulated **iPhone SE
+(375 × 667 CSS pixels)**. Earlier observations in that test setup showed
+**124 kB** for the Hero, **81.9 kB** for About and **77.1 kB** for the article
+card. About's request appeared after scrolling. The card initially loaded
+immediately, which prompted the explicit homepage lazy-loading adjustment.
+
+The developer approved the final checks for WebP delivery, Hero priority,
+lazy loading for About and Latest Articles, responsive layouts, menu contrast,
+and alt text on the homepage and article. Keyboard checks included Tab,
+Shift+Tab, Enter, Space and Escape, as well as the skip link when signed in,
+in a private window and on the 404 page. These results describe the local
+test scenarios. They do not establish full accessibility or security
+certification or measure Core Web Vitals.
+
+## Roadmap
+
+- **v0.3.0 — Visual Identity & Design System.** Release preparation for the
+  editorial homepage, reusable visual components, responsive navigation, and
+  accessibility and image-delivery improvements.
+- **v0.6.1 — Internationalization and multilingual preparation.** English is
+  the site's source language. Prepare translatable strings, locale-aware
+  layouts, and future support for different writing systems and right-to-left
+  (RTL) languages. Validate font coverage, text expansion, and direction
+  changes with representative locales.
+- **Studio Translate AI.** A planned, independent WordPress plugin for AI-based
+  automatic translation, to be considered after the theme's multilingual
+  preparation.
+- **v0.8.0 — Studio Image Optimizer evaluation.** Evaluate and prototype this
+  planned, independent WordPress plugin for image optimization.
+
+## Author and license
+
+Maucou. Theme code is distributed under the GNU General Public License v2 or
+later. The local fonts have separate SIL Open Font License notices in
+`themes/studio-archive/assets/fonts/`.
